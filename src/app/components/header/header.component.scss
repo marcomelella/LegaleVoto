@@ -1,0 +1,19 @@
+nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Centra orizzontalmente */
+  width: 100%;
+  text-align: center;
+}
+
+ul {
+  list-style: none; /* Rimuove i pallini */
+  padding: 0;
+  display: flex;
+  gap: 20px; /* Spazio tra i link */
+}
+
+a {
+  text-decoration: none; /* Rimuove la sottolineatura blu classica */
+  color: #333;
+}
