@@ -1,30 +1,32 @@
-import { Component, HostListener } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, HostListener, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
-    selector: 'app-header',
-    imports: [CommonModule, RouterLink, RouterLinkActive],
-    templateUrl: './header.component.html',
-    styleUrl: './header.component.scss'
+  selector: 'app-header',
+  standalone: true,
+  // Rimosso RouterOutlet perché l'header di solito non contiene il contenuto principale delle rotte
+  imports: [RouterLink, RouterLinkActive], 
+  templateUrl: './header.component.html',
+  styleUrl: './header.component.scss'
 })
 export class HeaderComponent {
-  isScrolled = false;
-  isVisible = true; // Nuova variabile per la visibilità
+  // Uso dei Signals di Angular 21 per performance ottimali
+  isScrolled = signal(false);
+  isVisible = signal(true);
   private lastScrollPosition = 0;
 
   @HostListener('window:scroll', [])
   onWindowScroll() {
     const currentScroll = window.scrollY;
 
-    // 1. Logica colore (Trasparente/Scuro)
-    this.isScrolled = currentScroll > 50;
+    // Logica colore tramite signal
+    this.isScrolled.set(currentScroll > 50);
 
-    // 2. Logica visibilità (Mostra/Nascondi)
+    // Logica visibilità tramite signal
     if (currentScroll > this.lastScrollPosition && currentScroll > 150) {
-      this.isVisible = false; // Sto scendendo: nascondi
+      this.isVisible.set(false);
     } else {
-      this.isVisible = true;  // Sto salendo: mostra
+      this.isVisible.set(true);
     }
     
     this.lastScrollPosition = currentScroll;

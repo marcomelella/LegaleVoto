@@ -1,0 +1,18 @@
+<section class="py-16 bg-slate-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <h2 class="text-3xl font-serif text-slate-800 mb-4">Le Nostre Specializzazioni</h2>
+    <div class="w-20 h-1 bg-blue-900 mx-auto mb-12"></div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      @for (area of aree(); track area.titolo) {
+        <div class="bg-white p-8 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-300 border-t-4 border-transparent hover:border-blue-900">
+          <div class="text-4xl mb-4">{{ area.icona }}</div>
+          <h3 class="text-xl font-bold text-slate-800 mb-3">{{ area.titolo }}</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">
+            {{ area.descrizione }}
+          </p>
+        </div>
+      }
+    </div>
+  </div>
+</section>

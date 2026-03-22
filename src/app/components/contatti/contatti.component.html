@@ -1,0 +1,70 @@
+<div
+  class="max-w-7xl mx-auto px-4 py-16 grid grid-cols-1 md:grid-cols-2 gap-12"
+>
+  <div>
+    <h2 class="text-3xl font-serif text-slate-800 mb-6">Contatta lo Studio</h2>
+    <p class="text-gray-600 mb-8">
+      Siamo pronti ad assistervi con professionalità ed empatia.
+    </p>
+
+    <div class="space-y-4">
+      <p><strong>Indirizzo:</strong> Via Lucio Petrone, 77 - Salerno</p>
+      <p><strong>Tel:</strong> +39 089 84127</p>
+      <p><strong>Email:</strong> Marilena.voto@tiscali.it</p>
+    </div>
+
+    <div class="w-full h-64 rounded-lg overflow-hidden shadow-md border border-gray-200">
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3589.476177543951!2d14.776519576412047!3d40.673202139989336!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x133bc246f0a4721b%3A0x9c15331cb44e6eb3!2sVia%20Lucio%20Petrone%2C%2077%2C%2084127%20Salerno%20SA!5e1!3m2!1sit!2sit!4v1770382619909!5m2!1sit!2sit" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+
+  
+  <form
+    (submit)="onSubmit($event)"
+    class="bg-white p-8 shadow-lg rounded-lg border-t-4 border-blue-900"
+  >
+    <div class="mb-4">
+      <label class="block text-sm font-bold mb-2">Nome</label>
+      <input
+        type="text"
+        [formField]="contattoForm.nome"
+        class="w-full border p-2 rounded"
+      />
+      @if (contattoForm.nome().touched() && !contattoForm.nome().valid()) {
+        <span class="text-red-500 text-xs">{{
+          contattoForm.nome().errors()[0].message
+        }}</span>
+      }
+    </div>
+
+    <div class="mb-4">
+      <label class="block text-sm font-bold mb-2">Email</label>
+      <input
+        type="email"
+        [formField]="contattoForm.email"
+        class="w-full border p-2 rounded"
+      />
+    </div>
+
+    <div class="mb-6">
+      <label class="block text-sm font-bold mb-2">Messaggio</label>
+      <textarea
+        [formField]="contattoForm.messaggio"
+        rows="4"
+        class="w-full border p-2 rounded"
+      ></textarea>
+    </div>
+
+    <button
+      type="submit"
+      [disabled]="!contattoForm().valid() || invioInCorso()"
+      class="w-full bg-blue-900 text-white p-3 rounded disabled:bg-gray-400"
+    >
+      @if (invioInCorso()) {
+        <span>Invio in corso...</span>
+      } @else {
+        <span>Invia Messaggio</span>
+      }
+    </button>
+  </form>
+</div>
